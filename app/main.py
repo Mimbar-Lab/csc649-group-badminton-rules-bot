@@ -15,7 +15,7 @@ with st.sidebar:
     st.header("About This Bot")
     st.write("**Course:** CSC649 Group Project")
     st.write("**Domain:** BWF Badminton Rules")
-    st.write("**Model:** Google Gemini 2.5 Flash")
+    st.write("**Model:** Google Gemini 3.8 Flash")
     try:
         df = load_dataset()
         st.metric("Verified BWF Rules Loaded", len(df))
