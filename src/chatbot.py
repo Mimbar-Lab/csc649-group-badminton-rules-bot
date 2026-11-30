@@ -9,11 +9,9 @@ load_dotenv()
 
 DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "dataset.csv")
 
-# Fastest option: "gemini-3.5-flash-lite" with ThinkingLevel.MINIMAL
-# If you must keep "gemini-3.8-flash" for slides, change MODEL_NAME to "gemini-3.8-flash"
-# and THINKING_LEVEL to types.ThinkingLevel.LOW
+# Works with both "gemini-3.5-flash-lite" and "gemini-3.8-flash" at ThinkingLevel.MEDIUM
 MODEL_NAME = "gemini-3.5-flash-lite"
-THINKING_LEVEL = types.ThinkingLevel.MINIMAL
+THINKING_LEVEL = types.ThinkingLevel.MEDIUM
 
 FALLBACK_MESSAGE = (
     "I'm sorry, I don't have verified information about that in my BWF badminton "
@@ -87,7 +85,7 @@ If the context does not contain the answer, reply with: "{FALLBACK_MESSAGE}"
 def _get_config() -> types.GenerateContentConfig:
     return types.GenerateContentConfig(
         temperature=0.3,
-        max_output_tokens=300,
+        max_output_tokens=1024,
         thinking_config=types.ThinkingConfig(thinking_level=THINKING_LEVEL),
     )
 
